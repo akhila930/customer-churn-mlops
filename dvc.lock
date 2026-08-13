@@ -1,0 +1,31 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: jupyter nbconvert --to notebook --execute --inplace 
+      notebooks/customer_churn_mlops.ipynb
+    deps:
+    - path: data/raw/customer_churn_test.csv
+      hash: md5
+      md5: 55289b95d9b4310f554778c725097c5b
+      size: 3282220
+    - path: data/raw/customer_churn_train.csv
+      hash: md5
+      md5: a8d02f389b1e2a894b1decc4dfb658be
+      size: 23448754
+    - path: notebooks/customer_churn_mlops.ipynb
+      hash: md5
+      md5: 4e67560cba31352e7de00d3b43a4ac43
+      size: 436333
+    - path: params.yaml
+      hash: md5
+      md5: 65f3f4226ec08291f80c02913a0267f3
+      size: 294
+    outs:
+    - path: models/best_customer_churn_pipeline.joblib
+      hash: md5
+      md5: 4ab28431795306ed9a6ecf102272a631
+      size: 556730
+    - path: reports/model_metrics.json
+      hash: md5
+      md5: fa9cd163b18da46e51ee45d7f3de2587
+      size: 947

@@ -1,0 +1,13 @@
+stages:
+  train:
+    cmd: jupyter nbconvert --to notebook --execute --inplace notebooks/customer_churn_mlops.ipynb
+    deps:
+      - notebooks/customer_churn_mlops.ipynb
+      - data/raw/customer_churn_train.csv
+      - data/raw/customer_churn_test.csv
+      - params.yaml
+    outs:
+      - models/best_customer_churn_pipeline.joblib
+    metrics:
+      - reports/model_metrics.json:
+          cache: false

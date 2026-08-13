@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+.DS_Store
+
+# MLflow local tracking store can become large; keep it out of Git.
+mlruns/
+mlartifacts/
+# MLflow local tracking database
+mlflow.db
+
+# Generated outputs
+models/*.joblib
+reports/*.json
+reports/*.csv
+data/processed/
+
+# DVC cache
+.dvc/cache/
